@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Starshield - SpaceX Style</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap Icons CDN -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css"
+    />
+
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Transparent navbar */
+      .navbar {
+        background: transparent !important;
+        transition: background 0.3s ease;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+
+      .nav-element {
+        justify-content: center;
+      }
+
+      .navbar-nav {
+        gap: 24px;
+      }
+
+      .text-white:hover {
+        background-color: #131215bd;
+      }
+
+      .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 400;
+        color: #d0d0d0 !important;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+      }
+
+      .navbar .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .dropdown-item {
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .navbar-brand img {
+        height: 22px;
+        /* Loại bỏ margin cố định trên mọi thiết bị */
+        margin-top: -2px;
+      }
+
+      .imgg {
+        /* Đảm bảo không có margin cố định gây xung đột trên mobile */
+        margin-left: 35px;
+      }
+
+      .hero {
+        width: 100%;
+        position: relative;
+        height: 100vh;
+        background: url("https://www.spacex.com/assets/images/vehicles/dragon/dragon_feature.jpg")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 15px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.266);
+      }
+
+      .hero .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 4rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 992px) {
+        .navbar-brand img {
+          margin-right: 150px;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+      /* Hero + Sections */
+      .hero,
+      .section {
+        position: relative;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 40px;
+      }
+
+      .features-section {
+        background: #000;
+        height: 70vh;
+      }
+      .features-section h2 {
+        max-width: 28rem;
+        font-size: 2rem;
+      }
+      .features-section h5 {
+        margin-top: 10px;
+      }
+      .features-section .row.text-center > div {
+        border-right: 1px solid rgba(255, 255, 255, 0.2);
+      }
+      .features-section .row.text-center > div:last-child {
+        border-right: none;
+      }
+
+      .p1 {
+        font-size: 0.9rem;
+      }
+
+      .p2 {
+        width: 18rem;
+        text-align: center;
+        margin: 0 auto;
+      }
+
+      .overlay {
+        background: rgba(57, 57, 57, 0.199);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 1;
+      }
+      .content {
+        position: relative;
+        z-index: 2;
+        max-width: 800px;
+      }
+      .content h1,
+      .content h2 {
+        font-weight: bold;
+      }
+      .content p {
+        font-size: 1.2rem;
+      }
+
+      .spacex-footer {
+        background-color: #000;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem 1rem;
+        position: relative;
+      }
+
+      .footer-logo {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 2rem;
+        width: 50px;
+        height: 50px;
+        background: #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo span {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .footer-divider {
+        width: 1px;
+        height: 60px;
+        background-color: #666;
+        margin: 0 auto 1rem auto;
+      }
+
+      .footer-info {
+        font-size: 0.9rem;
+        color: #ccc;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-info a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        color: #aaa;
+        text-align: right;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navv">
+      <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand fw-bold" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX"
+            height="22"
+            class="imgg"
+          />
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse nav-element" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-uppercase fw-bold"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                VEHICLES
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li>
+                  <a class="dropdown-item text-white" href="DRAGON.html"
+                    >DRAGON</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="FALCON.html"
+                    >FALCON HEAVY</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="STARSHIP.html"
+                    >STARSHIP</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SPACEFLIGHT.html"
+                >HUMAN SPACEFLIGHT</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="STARSHIELD.html"
+                >STARSHIELD</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="company.html"
+                >COMPANY</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-uppercase fw-bold"
+                href="SHOP.html"
+                target="_blank"
+                >SHOP</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section
+      class="hero"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/hero.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h1>STARSHIELD</h1>
+        <p class="lead">
+          Supporting national security with advanced satellite technology.
+        </p>
+      </div>
+    </section>
+
+    <!-- Section -->
+    <section class="features-section py-5">
+      <div class="container">
+        <div class="row mb-5">
+          <div class="col-md-6">
+            <h2 class="fw-bold text-uppercase h2">
+              SECURED SATELLITE NETWORK FOR GOVERNMENT ENTITIES
+            </h2>
+          </div>
+          <div class="col-md-6">
+            <p class="p1">
+              Starshield leverages SpaceX’s Starlink technology and launch
+              capability to support national security efforts. While Starlink is
+              designed for consumer and commercial use, Starshield is designed
+              for government use, with an initial focus on three areas:
+            </p>
+          </div>
+        </div>
+
+        <div class="row text-center border-top pt-4">
+          <div class="col-md-4">
+            <i class="bi bi-shield-lock fs-1 mb-3"></i>
+            <h5 class="fw-bold text-uppercase">Earth Observation</h5>
+            <p class="p1 p2">
+              Starshield launches satellites with sensing payloads and delivers
+              processed data directly to the user.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <i class="bi bi-globe fs-1 mb-3"></i>
+            <h5 class="fw-bold text-uppercase">Communications</h5>
+            <p class="p1 p2">
+              Starshield provides assured global communications to government
+              users with Starshield user equipment.
+            </p>
+          </div>
+          <div class="col-md-4">
+            <i class="bi bi-box-seam fs-1 mb-3"></i>
+            <h5 class="fw-bold text-uppercase">Hosted Payloads</h5>
+            <p class="p1 p2">
+              Starshield builds satellite buses to support the most demanding
+              customer payload missions.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sections with background image + overlay -->
+    <section
+      id="capacity"
+      class="section"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/capacity.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Capacity</h2>
+        <p>
+          Starshield leverages SpaceX’s proven satellite technology and launch
+          capacity to deliver solutions for government entities.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="modular"
+      class="section"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/modular-design.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Modular Design</h2>
+        <p>
+          Flexible payload configurations allow Starshield to adapt quickly to
+          mission requirements.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="interoperability"
+      class="section"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/interoperability.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Interoperability</h2>
+        <p>
+          Ensuring systems can work seamlessly with allied partners for secure
+          and efficient operations.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="development"
+      class="section"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/rapid-development.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Rapid Development</h2>
+        <p>
+          Agile engineering processes allow for quick upgrades and deployments.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="resilient"
+      class="section"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/resilient.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Resilient</h2>
+        <p>
+          Starshield networks are designed for reliability and operational
+          resilience in dynamic environments.
+        </p>
+      </div>
+    </section>
+
+    <section
+      id="partnerships"
+      class="section"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/starshield/proven-partnerships.webp');
+      "
+    >
+      <div class="overlay"></div>
+      <div class="content">
+        <h2>Proven Partnerships</h2>
+        <p>
+          Collaborating with government agencies and trusted partners to
+          strengthen national security.
+        </p>
+      </div>
+    </section>
+
+    <footer class="spacex-footer">
+      <div class="footer-logo">
+        <span>X</span>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info">
+        Để biết thêm thông tin về Starship và chương trình du hành vũ trụ có
+        người lái của chúng tôi, vui lòng liên hệ
+        <a href="mailto:sales@spacex.com">sales@spacex.com</a>
+      </p>
+
+      <ul class="footer-links">
+        <li><a href="#">SỰ NGHIỆP</a></li>
+        <li><a href="#">CẬP NHẬT</a></li>
+        <li><a href="#">CHÍNH SÁCH BẢO MẬT</a></li>
+        <li><a href="#">NHÀ CUNG CẤP</a></li>
+      </ul>
+
+      <p class="footer-copy">©2025 SPACEX</p>
+    </footer>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Change navbar background when scrolling
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

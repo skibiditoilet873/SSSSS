@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+   
+     
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Transparent navbar */
+      .navbar {
+        background: transparent !important;
+        transition: background 0.3s ease;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+
+      .nav-element {
+        justify-content: center;
+      }
+
+      .navbar-nav {
+        gap: 24px;
+      }
+
+      .text-white:hover {
+        background-color: #131215bd;
+      }
+
+      .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 400;
+        color: #d0d0d0 !important;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+      }
+
+      .navbar .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .dropdown-item {
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .navbar-brand img {
+        height: 22px;
+        /* Loại bỏ margin cố định trên mọi thiết bị */
+        margin-top: -2px;
+      }
+
+      .imgg {
+        /* Đảm bảo không có margin cố định gây xung đột trên mobile */
+        margin-left: 35px;
+      }
+
+      .hero {
+        width: 100%;
+        position: relative;
+        height: 100vh;
+        background: url("https://www.spacex.com/assets/images/vehicles/dragon/dragon_feature.jpg")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 15px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.266);
+      }
+
+      .hero .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 4rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 992px) {
+        .navbar-brand img {
+          margin-right: 150px;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+
+       .hero-section {
+        margin-top: 6rem !important;
+        margin-bottom: 4rem !important;
+        position: relative;
+        width: 100%;
+        height: auto;
+        background-color: black;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+        overflow: hidden;
+      }
+
+           .dragon-overview {
+        background-color: #000;
+        color: #fff;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+      }
+
+      .dragon-overview h2 {
+        font-size: 2.5rem;
+        text-transform: uppercase;
+      }
+
+      .dragon-overview p {
+        line-height: 1.6;
+        color: #ccc;
+        font-size: 1.05rem;
+      }
+
+      .dragon-overview .starship-img {
+        max-height: 100vh; /* phóng to ảnh gần full màn hình */
+        width: 100%;
+        object-fit: contain;
+      }
+
+      .dragon-overview span {
+        font-size: 1rem;
+        color: #ddd;
+      }
+
+      /* tăng khoảng cách giữa các dòng số liệu */
+      .dragon-overview .d-flex {
+        border-top: 1px solid rgba(255, 255, 255, 0.275) !important;
+        padding-top: 25px; /* rộng hơn */
+        padding-bottom: 25px; /* rộng hơn */
+      }
+
+.hero-image {
+  background-image: url("https://www.spacex.com/assets/images/vehicles/dragon/DragonTrunk_Render_Desktop.png");
+  background-size: cover; /* Giữ nguyên cover để ảnh lấp đầy */
+  background-position: center; /* Căn giữa ảnh */
+  background-repeat: no-repeat;
+  width: 100%; /* Giữ chiều rộng 100% để div co giãn theo màn hình */
+  height: auto; /* Chiều cao tự động */
+  aspect-ratio: 16 / 9; /* Đặt tỉ lệ 16:9 để khớp với ảnh */
+}
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 78rem;
+        padding: 2rem;
+        text-align: left;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-top: 1rem;
+      }
+
+      .hero-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        max-width: 90%; /* Thu hẹp lại đoạn văn bản */
+      }
+
+      /* --- MEDIA QUERIES cho màn hình lớn (desktop) --- */
+      @media (min-width: 768px) {
+        .hero-section {
+          height: 90vh;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          text-align: left;
+        }
+
+        .hero-image {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 60%;
+          height: 100%;
+          background-position: center;
+        }
+
+     
+
+        .hero-content {
+          padding: 2rem;
+          text-align: left;
+        }
+
+        .hero-content h1 {
+          font-size: 3rem;
+        }
+
+        .hero-content p {
+          font-size: 1rem;
+          max-width: 500px; /* Đảm bảo đoạn văn bản có kích thước hợp lý trên desktop */
+        }
+
+      
+      }
+    
+      .dragon-video {
+  position: relative;
+  width: 100%;
+  height: 100vh; /* toàn màn hình */
+  overflow: hidden;
+}
+
+.dragon-video img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.dragon-video .video-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  z-index: 1;
+}
+
+/* text nằm ở 1/3 dưới màn hình */
+.dragon-video .video-text {
+  position: absolute;
+  left: 5%;
+  bottom: 25%;
+  color: #fff;
+  z-index: 2;
+}
+
+.dragon-video .video-text .label {
+  font-size: 0.9rem;
+  color: #ccc;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.dragon-video .video-text h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* nút play */
+.dragon-video .play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  transition: background 0.3s;
+}
+
+.dragon-video .play-btn:hover {
+  background: rgb(34, 34, 34);
+}
+
+.dragon-video .play-btn i {
+  font-size: 3rem;
+  color: #fff;
+}
+
+.dragon-humans {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("https://www.spacex.com/assets/images/vehicles/dragon/dragon_humans.jpg") no-repeat center center/cover;
+  display: flex;
+  align-items: flex-start;   /* chữ lên trên */
+  justify-content: flex-end; /* chữ sang phải */
+  color: #fff;
+  text-align: left;
+  padding: 60px; /* khoảng cách lề */
+}
+
+
+
+.dragon-humans-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+}
+
+.dragon-humans-content h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.dragon-humans-content p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.btn-learn {
+  display: inline-block;
+  padding: 10px 25px;
+  border: 1px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.3s, color 0.3s;
+}
+
+.btn-learn:hover {
+  background: #fff;
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+.dragon-humans .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.436);
+  z-index: 1;
+}
+
+  .dragon-humans {
+    height: 70vh;
+    padding: 20px;
+    align-items: flex-end;   /* chữ xuống dưới khi mobile */
+    justify-content: center; /* căn giữa ngang */
+    text-align: center;
+  }
+
+  .dragon-humans-content h2 {
+    font-size: 2rem;
+  }
+
+  .dragon-humans-content p {
+    font-size: 1rem;
+  }
+}
+
+.draco-overview {
+  
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  background: url("https://www.spacex.com/assets/images/vehicles/dragon/Draco.jpg") no-repeat center center/cover;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+
+      /* Tabs specific to this block */
+      .our-missions-tabs .nav-link {
+        color: rgba(255, 255, 255, 0.6);
+        border: none;
+        background: transparent;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      /* Tabs specific to this block */
+      .our-missions-tabs {
+      
+        border-bottom: none !important; /* bỏ gạch dưới cả cụm tabs */
+      }
+
+      .our-missions-tabs .nav-link {
+        font-size: 0.96rem;
+        color: rgba(255, 255, 255, 0.6) !important;
+        border: none !important;
+        background: transparent !important; /* bỏ nền trắng */
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .our-missions-tabs .nav-link.active {
+        color: #fff !important;
+        border: none !important;
+        border-bottom: 2px solid #fff !important; /* chỉ gạch chân */
+        background: transparent !important; /* không có nền */
+      }
+
+.draco-overview .hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+ 
+  background: rgba(0, 0, 0, 0); /* overlay */
+  z-index: 1;
+}
+
+.draco-overview .hero-content {
+ max-width: 900px; /* Chiều rộng tối đa mong muốn */
+
+  position: relative;
+  z-index: 2;
+}
+
+
+.draco-overview .draco-tables {
+  border-top: 1px solid rgba(255, 255, 255, 0.275) !important;
+  font-size: 1rem;
+
+   padding-top: 25px; /* rộng hơn */
+        padding-bottom: 25px; /* rộng hơn */
+}
+
+.draco-overview span:first-child {
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.draco-overview span:last-child {
+  font-weight: 400;
+}
+
+
+
+/* Responsive */
+@media (max-width: 768px) {
+  .draco-overview .hero-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+ 
+  background: rgba(16, 16, 16, 0.775) !important; /* overlay */
+  z-index: 1;
+}
+  .draco-overview {
+    height: auto;
+    padding: 60px 20px;
+  }
+
+  .draco-overview h2 {
+    font-size: 1.8rem;
+  }
+}
+
+.video-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 10%;
+  color: white;
+  background-color: #000;
+}
+
+.video-text {
+  flex: 1;
+  padding-right: 40px;
+}
+
+.video-text h2 {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+.video-text p {
+  margin-bottom: 20px;
+  line-height: 1.6;
+}
+
+.video-text .btn {
+  background: transparent;
+  border: 1px solid white;
+  padding: 10px 20px;
+  cursor: pointer;
+  color: white;
+  transition: 0.3s;
+}
+.video-text .btn:hover {
+  background: white;
+  color: black;
+}
+
+.video-container {
+  position: relative;
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.video-container img {
+  width: 100%;
+  
+}
+
+.play-button {
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.play-button span {
+  font-size: 2rem;
+  color: white;
+  margin-left: 5px;
+}
+
+.play-button:hover {
+  background: rgba(23, 23, 23, 0.7); /* nền xám khi hover */
+}
+
+
+@media (max-width: 768px) {
+  .video-section {
+    flex-direction: column;   /* Chuyển sang dọc */
+    text-align: center;       /* Canh giữa chữ */
+    padding: 40px 5%;
+  }
+
+  .video-text {
+    padding-right: 0;
+    margin-bottom: 20px;
+  }
+
+  .video-text h2 {
+    font-size: 1.5rem;
+  }
+
+  .video-container img {
+    max-width: 100%;
+  }
+
+  .play-button {
+    width: 60px;
+    height: 60px;
+  }
+
+  .play-button span {
+    font-size: 1.5rem;
+  }
+}
+
+   .spacex-footer {
+        background-color: #000;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem 1rem;
+        position: relative;
+      }
+
+      .footer-logo {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 2rem;
+        width: 50px;
+        height: 50px;
+        background: #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo span {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .footer-divider {
+        width: 1px;
+        height: 60px;
+        background-color: #666;
+        margin: 0 auto 1rem auto;
+      }
+
+      .footer-info {
+        font-size: 0.9rem;
+        color: #ccc;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-info a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        color: #aaa;
+        text-align: right;
+        margin-top: 1rem;
+      }
+
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navv">
+      <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX"
+            height="22"
+            class="imgg"
+          />
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse nav-element" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-uppercase fw-bold"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                VEHICLES
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li>
+                  <a class="dropdown-item text-white" href="DRAGON.html"
+                    >DRAGON</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="FALCON.html"
+                    >FALCON HEAVY</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="STARSHIP.html"
+                    >STARSHIP</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SPACEFLIGHT.html"
+                >HUMAN SPACEFLIGHT</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="STARSHIELD.html"
+                >STARSHIELD</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="company.html"
+                >COMPANY</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SHOP.html" target="_blank">SHOP</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+     <section class="hero">
+      <div class="content">
+        <h1 class="h1">DRAGON</h1>
+        <p class="p1">SENDING HUMAN AND CARGO INTO SPACE</p>
+      </div>
+    </section>
+
+   <div class="hero-section dragon-overview">
+    
+      <div class="hero-image"></div>
+      <div class="container hero-content">
+         <div class="col-lg-5 col-md-12 mb-4 mb-lg-0">
+            <h2 class="fw-bold mb-4">STARSHIP OVERVIEW</h2>
+
+            <div class="mt-5">
+              <div class="d-flex justify-content-between  pt-3">
+                <span>HEIGHT</span>
+                <span>123m / 403 ft</span>
+              </div>
+              <div class="d-flex justify-content-between border-top pt-3">
+                <span>DIAMETER</span>
+                <span>9 m / 29.5 ft</span>
+              </div>
+              <div class="d-flex justify-content-between border-top pt-3">
+                <span>PAYLOAD CAPACITY</span>
+                <span>100 – 150 t (fully reusable)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+ <!-- Dragon Video Section -->
+<div class="dragon-video">
+  <img 
+    src="https://www.spacex.com/assets/images/vehicles/dragon/dragon_video.jpg" 
+    alt="Crew Dragon Interior" 
+  />
+  <div class="video-overlay"></div>
+
+  <!-- text -->
+  <div class="video-text">
+    <span class="label">VIDEO</span>
+    <h2>CREW DRAGON<br>INTERIOR</h2>
+  </div>
+
+  <!-- nút play -->
+  <div class="play-btn">
+    <i class="bi bi-play-fill"></i>
+  </div>
+</div>
+
+<section class="dragon-humans">
+  <div class="overlay"></div>
+  <div class="dragon-humans-content">
+    <h2>BRINGING HUMANS TO SPACE</h2>
+    <p>
+      SpaceX’s Dragon spacecraft is capable of carrying humans safely into orbit
+      and beyond, ushering in a new era of space exploration for all humankind.
+    </p>
+    <a href="#" class="btn-learn">LEARN MORE</a>
+  </div>
+</section>
+
+<div class="draco-overview">
+  <div class="container d-flex flex-column flex-lg-row align-items-center">
+    <div class="col-lg-5 d-flex flex-column justify-content-center p-5 draco-text" style="padding: 0;">
+        <span class="text-uppercase fw-bold" style="font-size: 0.9rem; color: #ccc;">ENGINES</span>
+        <h2 class="fw-bold mb-4" style="font-size: 2.5rem; margin-top: 0.25rem;">DRACO</h2>
+      
+        <ul class="nav nav-tabs mb-4 our-missions-tabs" style="border-bottom: none !important;">
+            <li class="nav-item">
+                <a class="nav-link active" href="#">DRACO</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#">SUPERDRACO</a>
+            </li>
+        </ul>
+      
+        <p class="mb-4">
+            The Dragon spacecraft is equipped with 16 Draco thrusters used to orient the spacecraft during the mission, including apogee/perigee maneuvers, orbit adjustment and attitude control. Each Draco thruster is capable of generating 90 pounds of force in the vacuum of space.
+        </p>
+
+        <div class="mt-4">
+            <div class="d-flex justify-content-between pt-3 draco-tables" style="padding-top: 15px; padding-bottom: 15px;">
+                <span>NUMBER OF ENGINES</span>
+                <span>16</span>
+            </div>
+            <div class="d-flex justify-content-between border-top pt-3 draco-tables" style="padding-top: 15px; padding-bottom: 15px;">
+                <span>THRUST IN VACUUM</span>
+                <span>400 N / 90 lbf</span>
+            </div>
+            <div class="d-flex justify-content-between border-top pt-3 draco-tables" style="padding-top: 15px; padding-bottom: 15px;">
+                <span>PROPELLANT</span>
+                <span>NTO / MMH</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-lg-7 d-flex justify-content-center align-items-center p-4">
+        
+    </div>
+  </div>
+</div>
+
+<section class="video-section">
+  <div class="video-text">
+    <h2>DRAGON PARACHUTE SYSTEM</h2>
+    <p>
+   The Dragon spacecraft is equipped with two drogue parachutes to stabilize the spacecraft following reentry and four main parachutes to further decelerate the spacecraft prior to landing.
+    </p>
+    <button class="btn">WATCH VIDEO</button>
+  </div>
+
+  <div class="video-container">
+    <img src="https://www.spacex.com/assets/images/vehicles/dragon/parachute.jpg" alt="Video preview">
+    <div class="play-button">
+      <span>&#9658;</span>
+    </div>
+  </div>
+</section>
+
+<div id="dragonCarousel" class="carousel slide" data-bs-ride="carousel">
+  <div class="carousel-inner">
+    <!-- Slide 1 -->
+    <div class="carousel-item active">
+      <img src="https://www.spacex.com/assets/images/vehicles/dragon/DRAGON_DRAGON+F9_3840x2560.jpg" class="d-block w-100" alt="Dragon Falcon 9">
+      <div class="carousel-caption d-block bg-dark bg-opacity-75 p-2">
+      Dragon and Falcon 9 ready for launch at Launch Complex 39A
+      </div>
+    </div>
+    <!-- Slide 2 -->
+    <div class="carousel-item">
+      <img src="https://www.spacex.com/assets/images/vehicles/dragon/DRAGON_DM2_LC39A_3840x2560.jpg" class="d-block w-100" alt="Dragon LC-39A">
+      <div class="carousel-caption d-block bg-dark bg-opacity-75 p-2">
+        Dragon on pad at Launch Complex 39A
+      </div>
+    </div>
+    <!-- Slide 3 -->
+    <div class="carousel-item">
+      <img src="https://www.spacex.com/assets/images/vehicles/dragon/DRAGON_DRAGON+ISS_3840x2025.jpg" class="d-block w-100" alt="Dragon ISS">
+      <div class="carousel-caption d-block bg-dark bg-opacity-75 p-2">
+        Dragon approaching the International Space Station
+      </div>
+    </div>
+    <!-- Slide 4 -->
+    <div class="carousel-item">
+      <img src="https://www.spacex.com/assets/images/vehicles/dragon/DRAGON_CRS-22_3840x2560_Desktop.jpg" class="d-block w-100" alt="Dragon CRS-22">
+      <div class="carousel-caption d-block bg-dark bg-opacity-75 p-2">
+     CRS-22 approaching the International Space Statio
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút điều hướng -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#dragonCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+  <button class="carousel-control-next" type="button" data-bs-target="#dragonCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+</div>
+
+
+<footer class="spacex-footer">
+      <div class="footer-logo">
+        <span>X</span>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info">
+        Để biết thêm thông tin về Starship và chương trình du hành vũ trụ có
+        người lái của chúng tôi, vui lòng liên hệ
+        <a href="mailto:sales@spacex.com">sales@spacex.com</a>
+      </p>
+
+      <ul class="footer-links">
+        <li><a href="#">SỰ NGHIỆP</a></li>
+        <li><a href="#">CẬP NHẬT</a></li>
+        <li><a href="#">CHÍNH SÁCH BẢO MẬT</a></li>
+        <li><a href="#">NHÀ CUNG CẤP</a></li>
+      </ul>
+
+      <p class="footer-copy">©2025 SPACEX</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Change navbar background when scrolling
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

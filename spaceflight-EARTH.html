@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css"
+/>
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Transparent navbar */
+      .navbar {
+        background: transparent !important;
+        transition: background 0.3s ease;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+
+      .nav-element {
+        justify-content: center;
+      }
+
+      .navbar-nav {
+        gap: 24px;
+      }
+
+      .text-white:hover {
+        background-color: #131215bd;
+      }
+
+      .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 400;
+        color: #d0d0d0 !important;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+      }
+
+      .navbar .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .dropdown-item {
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .navbar-brand img {
+        height: 22px;
+        /* Loại bỏ margin cố định trên mọi thiết bị */
+        margin-top: -2px;
+      }
+
+      .imgg {
+        /* Đảm bảo không có margin cố định gây xung đột trên mobile */
+        margin-left: 35px;
+      }
+
+      .hero {
+        width: 100%;
+        position: relative;
+        height: 100vh;
+        background: url("https://www.spacex.com/assets/images/human-spaceflight/earth/earth_feature.jpg")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 15px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.19);
+      }
+
+      .hero .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 4rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 992px) {
+        .navbar-brand img {
+          margin-right: 150px;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+
+       .earth-quote {
+    background-size: cover;
+    background-position: center;
+    height: 100vh; /* full màn hình */
+    position: relative;
+  }
+
+  .earth-quote::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.35); /* overlay mờ để chữ dễ đọc */
+  }
+
+  .earth-quote .container {
+    position: relative;
+    z-index: 2;
+  }
+
+  .quote-text {
+    font-size: 0.8rem;
+    line-height: 1.8;
+    max-width: 900px;
+    margin: 0 auto 1rem;
+  }
+
+  .quote-author {
+    font-size: 1rem;
+    font-weight: bold;
+    letter-spacing: 1px;
+  }
+
+  @media (max-width: 768px) {
+    .quote-text {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .quote-author {
+      font-size: 0.9rem;
+    }
+  }
+
+    .mars-content {
+        margin-top: 5.5% !important;
+        position: relative;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: 5%;
+        z-index: 2;
+        font-size: 0.9rem;
+      }
+
+      .mars-content h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .mars-content {
+        max-width: 37%; /* chỉnh độ rộng khối content */
+        padding: 8rem 0rem !important;
+      }
+
+      .mars-table .row {
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        border-color: rgba(
+          207,
+          206,
+          206,
+          0.363
+        ) !important; /* chỉnh độ mờ border */
+      }
+
+
+ @media (max-width: 768px) {
+        .hero {
+          height: auto; /* cho co giãn theo nội dung */
+          padding: 120px 15px 60px; /* chừa chỗ cho navbar + nội dung */
+          text-align: center;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem; /* nhỏ hơn */
+        }
+
+        .mars-section2 {
+          height: auto; /* bỏ cố định 100vh */
+          padding: 60px 20px;
+          text-align: center;
+        }
+
+        .mars-content {
+          max-width: 100% !important; /* full chiều ngang */
+          margin: 0 auto;
+          padding: 2rem 1rem !important;
+        }
+
+        .hero-section .hero-image {
+          height: auto; /* để tự co ảnh */
+          min-height: 60vh; /* giữ tỷ lệ tối thiểu */
+        }
+
+        .hero-section .hero-content {
+          position: relative; /* bỏ absolute để tránh tràn */
+          top: auto;
+          left: auto;
+          transform: none;
+          text-align: center;
+          padding: 40px 15px;
+          max-width: 100%;
+        }
+      }
+
+      /* Dragon Hero Section */
+.dragon-hero {
+  background-image: url("https://www.spacex.com/assets/images/vehicles/dragon/DragonTrunk_Render_Desktop.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh; /* full màn hình */
+  position: relative;
+}
+
+.dragon-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(0, 0, 0, 0.381) 40%, rgba(0,0,0,0) 80%);
+}
+
+.dragon-hero .container {
+  position: relative;
+  z-index: 2;
+}
+
+.dragon-hero-text {
+  max-width: 500px;
+}
+
+.dragon-hero-text .vehicle-label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #aaa;
+  margin-bottom: 0.5rem;
+}
+
+.dragon-hero-text h2 {
+  font-size: 2.2rem;
+  text-transform: uppercase;
+}
+
+.dragon-hero-text p {
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: #ccc;
+}
+
+.dragon-hero .learn-more-btn {
+  padding: 0.6rem 1.2rem;
+  font-size: 0.9rem;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Earth to Earth Transportation Section */
+.earth-transport {
+  background-image: url("https://www.spacex.com/assets/images/human-spaceflight/earth/STARSHIP_CAPABILITIES_EARTHTOEARTH_Clouds_Starship_2023_01_Desktop_Darkerv2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  height: 100vh;
+  position: relative;
+}
+
+.earth-transport::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0.082); /* overlay mờ để chữ rõ */
+}
+
+.earth-transport .container {
+  position: relative;
+  z-index: 2;
+}
+
+.earth-transport-text {
+  max-width: 600px;
+}
+
+.earth-transport-text h2 {
+  font-size: 2.2rem;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.earth-transport-text p {
+     position:relative;
+    z-index: 3;
+  font-size: 0.rem;
+  line-height: 1.7;
+  color: #fffefe;
+}
+
+@media (max-width: 768px) {
+  .earth-transport-text h2 {
+    font-size: 1.8rem;
+  }
+  .earth-transport-text p {
+    font-size: 0.95rem;
+  }
+}
+
+.video-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.video-section img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 80px;
+  height: 80px;
+  background-color: rgba(0, 0, 0, 0.207);
+  color: white;
+  font-size: 48px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.play-btn:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
+
+.video-text {
+  text-align: right;
+  right: 14% !important;
+  bottom: 13%; /* tăng lên một chút so với ảnh cũ */
+}
+
+.video-text h2 {
+  font-size: 2rem;
+  line-height: 1.3;
+}
+
+@media (max-width: 768px) {
+  .play-btn {
+    width: 60px;
+    height: 60px;
+    font-size: 36px;
+  }
+
+  .video-text {
+    bottom: 12%;
+    padding: 2rem;
+  }
+
+  .video-text h2 {
+    font-size: 1.5rem;
+  }
+}
+
+.container3 {
+  margin-top: 5.5rem !important;
+  margin-bottom: 5rem;
+}
+
+.timecompare-content {
+  width: 100%;
+  max-width: 1100px; /* mở rộng khối */
+  color: #fff;
+  margin: 0 auto;
+}
+
+.timecompare-content h2 {
+  font-size: 2.3rem;
+  letter-spacing: 1px;
+}
+
+.timecompare-content p {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+
+.timecompare-table {
+  width: 90%;
+  margin: 0 auto;
+}
+
+.accordion-item {
+  color:#888888 !important;
+}
+
+.timecompare-table .row {
+  border-color: rgba(241, 241, 241, 0.188) !important;
+  align-items: center;
+}
+
+.timecompare-table .col {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1rem;
+}
+
+.timecompare-table .fw-semibold {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.9rem;
+}
+
+.timecompare-table .row:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transition: background-color 0.3s ease;
+}
+
+/* Responsive tối ưu cho mobile */
+@media (max-width: 768px) {
+  .timecompare-content h2 {
+    font-size: 1.8rem;
+  }
+  .timecompare-table {
+    width: 100%;
+  }
+  .timecompare-table .col {
+    font-size: 0.9rem;
+  }
+}
+
+  .spacex-footer {
+        background-color: #000;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem 1rem;
+        position: relative;
+      }
+
+      .footer-logo {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 2rem;
+        width: 50px;
+        height: 50px;
+        background: #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo span {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .footer-divider {
+        width: 1px;
+        height: 60px;
+        background-color: #666;
+        margin: 0 auto 1rem auto;
+      }
+
+      .footer-info {
+        font-size: 0.9rem;
+        color: #ccc;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-info a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        color: #aaa;
+        text-align: right;
+        margin-top: 1rem;
+      }
+
+</style>
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navv">
+      <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX"
+            height="22"
+            class="imgg"
+          />
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse nav-element" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-uppercase fw-bold"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                VEHICLES
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li>
+                  <a class="dropdown-item text-white" href="DRAGON.html"
+                    >DRAGON</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="FALCON.html"
+                    >FALCON HEAVY</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="STARSHIP.html"
+                    >STARSHIP</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SPACEFLIGHT.html"
+                >HUMAN SPACEFLIGHT</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="STARSHIELD.html"
+                >STARSHIELD</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="company.html"
+                >COMPANY</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SHOP.html" target="_blank">SHOP</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="content">
+        <h1 class="h1">EARTH ORBIT</h1>
+        <p class="p1">EXPERIENCE OUR HOME PLANET FROM 300KM UP</p>
+      </div>
+    </section>
+
+    <section class="hero-section earth-quote" style="background-image: url('https://www.spacex.com/assets/images/human-spaceflight/earth/earth_humans.jpg');">
+  <div class="container h-100 d-flex justify-content-center align-items-center">
+    <div class="quote-box text-center">
+      <p class="quote-text">
+        "THE VIEW OF EARTH IS ABSOLUTELY SPECTACULAR, AND THE FEELING OF LOOKING BACK
+        AND SEEING YOUR PLANET AS A PLANET IS JUST AN AMAZING FEELING. IT'S A TOTALLY
+        DIFFERENT PERSPECTIVE, AND IT MAKES YOU APPRECIATE, ACTUALLY, HOW FRAGILE
+        OUR EXISTENCE IS."
+      </p>
+      <p class="quote-author">— SALLY RIDE</p>
+    </div>
+  </div>
+</section>
+
+<div
+      class="mars-section2"
+      style="
+        position: relative;
+        background: url('https://www.spacex.com/assets/images/human-spaceflight/earth/earth_orbit.jpg')
+          no-repeat center center/cover;
+        min-height: 100vh;
+      "
+    >
+      <div class="container h-100 d-flex align-items-center">
+        <div class="mars-content ms-auto">
+          <h2 class="fw-bold mb-4">ORBIT OUR HOME</h2>
+          <p class="mb-5">
+       Experience Earth's wonders from space—from the Great Barrier Reef, Himalayas, Amazon River, and Giza's Pyramids by day, to the glow of city lights, lightning storms, and the Aurora Borealis by night. Dragon fully orbits the Earth every 90 minutes, making a highly customized flight path possible. Fly over your hometown, famous landmarks and other places meaningful to you.
+          </p>
+
+          <div class="mars-table">
+            <div class="row py-3">
+              <div class="col">ĐƯỜNG KÍNH</div>
+              <div class="col text-end">6.791 km / 4.220 dặm</div>
+            </div>
+            <div class="row py-3 border-top">
+              <div class="col">ĐỘ DÀI NGÀY</div>
+              <div class="col text-end">24 giờ 37 phút</div>
+            </div>
+            <div class="row py-3 border-top">
+              <div class="col">LỰC HẤP DẪN</div>
+              <div class="col text-end">38% Trái Đất</div>
+            </div>
+            <div class="row py-3 border-top">
+              <div class="col">KHOẢNG CÁCH TỪ TRÁI ĐẤT</div>
+              <div class="col text-end">225 triệu km / 140 triệu dặm</div>
+            </div>
+            <div class="row py-3 border-top border-bottom">
+              <div class="col">TUỔI</div>
+              <div class="col text-end">4,5 tỷ năm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+          <!-- Dragon Vehicle Section -->
+<section class="dragon-hero">
+  <div class="container h-100 d-flex align-items-center">
+    <div class="dragon-hero-text">
+      <p class="vehicle-label">VEHICLE</p>
+      <h2 class="fw-bold mb-4">DRAGON</h2>
+      <p class="mb-4">
+        The Dragon spacecraft is capable of carrying up to 7 passengers to and 
+        from Earth orbit and beyond. The pressurized section of the capsule is 
+        designed to carry both people and environmentally sensitive cargo. 
+        Toward the base of the capsule and contained within the nosecone are 
+        the Draco thrusters, which allow for orbital maneuvering.
+      </p>
+      <a href="#" class="btn btn-outline-light learn-more-btn">LEARN MORE</a>
+    </div>
+  </div>
+</section>
+
+   <!-- Earth to Earth Transportation Section -->
+<section class="earth-transport">
+  <div class="container h-100 d-flex align-items-center">
+    <div class="earth-transport-text">
+      <h2 class="fw-bold mb-4">EARTH TO EARTH<br>TRANSPORTATION</h2>
+      <p>
+        With Starship and Super Heavy, most international long distance trips would 
+        be completed in 30 minutes or less. In addition to vastly increased speed, 
+        one great benefit to traveling in space outside of Earth’s atmosphere is the 
+        lack of friction as well as turbulence and weather. Imagine most journeys 
+        taking less than 30 minutes with access to anywhere in the world in an hour 
+        or less.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Video Section -->
+<div class="video-section position-relative text-center">
+  <img
+    src="https://www.spacex.com/assets/images/human-spaceflight/earth/earth_video.jpg"
+    class="img-fluid w-100"
+    alt="Earth Transport Video"
+  />
+
+  <!-- Icon play -->
+  <div class="play-btn d-flex justify-content-center align-items-center">
+    <i class="bi bi-play-fill"></i>
+  </div>
+
+  <!-- Chữ bên dưới -->
+  <div class="video-text text-end position-absolute end-0 p-5">
+    <small>VIDEO</small>
+    <h2 class="fw-bold mb-0">
+      EARTH TO EARTH<br />TRANSPORTATION
+    </h2>
+  </div>
+</div>
+
+<div class="container3 h-100 d-flex align-items-center justify-content-center">
+  <div class="timecompare-content text-center">
+    <h2 class="fw-bold mb-4">SO SÁNH THỜI GIAN</h2>
+    <p class="mb-5 text-uppercase">TRÁI ĐẤT ĐẾN TRÁI ĐẤT</p>
+
+    <div class="timecompare-table mx-auto">
+      <div class="row py-3 border-bottom fw-semibold text-uppercase">
+        <div class="col text-start">TUYẾN ĐƯỜNG</div>
+        <div class="col text-center">KHOẢNG CÁCH</div>
+        <div class="col text-center">HÀNG KHÔNG THƯƠNG MẠI</div>
+        <div class="col text-end">TÀU KHÔNG GIAN</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">LOS ANGELES → NEW YORK</div>
+        <div class="col text-center accordion-item">3.983 km</div>
+        <div class="col text-center accordion-item">5 giờ 25 phút</div>
+        <div class="col text-end accordion-item">25 phút</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">BANGKOK → DUBAI</div>
+        <div class="col text-center accordion-item">4.909 km</div>
+        <div class="col text-center accordion-item">6 giờ 25 phút</div>
+        <div class="col text-end accordion-item">27 phút</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">TOKYO → SINGAPORE</div>
+        <div class="col text-center accordion-item">5.350 km</div>
+        <div class="col text-center accordion-item">7 giờ 10 phút</div>
+        <div class="col text-end accordion-item">28 phút</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">LONDON → NEW YORK</div>
+        <div class="col text-center accordion-item">5.555 km</div>
+        <div class="col text-center accordion-item">7 giờ 55 phút</div>
+        <div class="col text-end accordion-item">29 phút</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">NEW YORK → PARIS</div>
+        <div class="col text-center accordion-item">5.849 km</div>
+        <div class="col text-center accordion-item">7 giờ 20 phút</div>
+        <div class="col text-end accordion-item">30 phút</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">SYDNEY → SINGAPORE</div>
+        <div class="col text-center accordion-item">6.288 km</div>
+        <div class="col text-center accordion-item">8 giờ 20 phút</div>
+        <div class="col text-end accordion-item">31 phút</div>
+      </div>
+
+      <div class="row py-3 border-bottom">
+        <div class="col text-start">LOS ANGELES → LONDON</div>
+        <div class="col text-center accordion-item">8.781 km</div>
+        <div class="col text-center accordion-item">10 giờ 30 phút</div>
+        <div class="col text-end accordion-item">32 phút</div>
+      </div>
+
+      <div class="row py-3">
+        <div class="col text-start">LONDON → HONG KONG</div>
+        <div class="col text-center accordion-item">9.648 km</div>
+        <div class="col text-center accordion-item">11 giờ 50 phút</div>
+        <div class="col text-end accordion-item">34 phút</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+    <footer class="spacex-footer">
+      <div class="footer-logo">
+        <span>X</span>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info">
+        Để biết thêm thông tin về Starship và chương trình du hành vũ trụ có
+        người lái của chúng tôi, vui lòng liên hệ
+        <a href="mailto:sales@spacex.com">sales@spacex.com</a>
+      </p>
+
+      <ul class="footer-links">
+        <li><a href="#">SỰ NGHIỆP</a></li>
+        <li><a href="#">CẬP NHẬT</a></li>
+        <li><a href="#">CHÍNH SÁCH BẢO MẬT</a></li>
+        <li><a href="#">NHÀ CUNG CẤP</a></li>
+      </ul>
+
+      <p class="footer-copy">©2025 SPACEX</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Change navbar background when scrolling
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

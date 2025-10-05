@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Transparent navbar */
+      .navbar {
+        background: transparent !important;
+        transition: background 0.3s ease;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+
+      .nav-element {
+        justify-content: center;
+      }
+
+      .navbar-nav {
+        gap: 24px;
+      }
+
+      .text-white:hover {
+        background-color: #131215bd;
+      }
+
+      .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 400;
+        color: #d0d0d0 !important;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+      }
+
+      .navbar .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .dropdown-item {
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .navbar-brand img {
+        height: 22px;
+        /* Loại bỏ margin cố định trên mọi thiết bị */
+        margin-top: -2px;
+      }
+
+      .imgg {
+        /* Đảm bảo không có margin cố định gây xung đột trên mobile */
+        margin-left: 35px;
+      }
+
+      .hero {
+        width: 100%;
+        position: relative;
+        height: 100vh;
+        background: url("https://www.spacex.com/assets/images/mission/mission_feature.webp")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 15px;
+      }
+
+      .p1 {
+        text-transform: uppercase;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.266);
+      }
+
+      .hero .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 4rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 992px) {
+        .navbar-brand img {
+          margin-right: 150px;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navv">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX"
+            height="22"
+            class="imgg"
+          />
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse nav-element" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-uppercase fw-bold"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                VEHICLES
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li>
+                  <a class="dropdown-item text-white" href="DRAGON.html"
+                    >DRAGON</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="FALCON.html"
+                    >FALCON HEAVY</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="STARSHIP.html"
+                    >STARSHIP</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SPACEFLIGHT.html"
+                >HUMAN SPACEFLIGHT</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="STARSHIELD.html"
+                >STARSHIELD</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="company.html"
+                >COMPANY</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-uppercase fw-bold"
+                target="_blank"
+                href="SHOP.html"
+                >SHOP</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="content">
+        <h1 class="h1">SPACEX</h1>
+        <p class="p1">
+          Designs, manufactures and launches the world’s most advanced rockets
+          and spacecraft
+        </p>
+      </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Change navbar background when scrolling
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>

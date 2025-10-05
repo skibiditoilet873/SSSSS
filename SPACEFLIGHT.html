@@ -1,0 +1,1134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SpaceX Swiper Slider</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Transparent navbar */
+      .navbar {
+        background: transparent !important;
+        transition: background 0.3s ease;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+
+      .nav-element {
+        justify-content: center;
+      }
+
+      .navbar-nav {
+        gap: 24px;
+      }
+
+      .text-white:hover {
+        background-color: #131215bd;
+      }
+
+      .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 400;
+        color: #d0d0d0 !important;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+      }
+
+      .navbar .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .dropdown-item {
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .navbar-brand img {
+        height: 22px;
+        /* Loại bỏ margin cố định trên mọi thiết bị */
+        margin-top: -2px;
+      }
+
+      .imgg {
+        /* Đảm bảo không có margin cố định gây xung đột trên mobile */
+        margin-left: 35px;
+      }
+
+      .hero {
+        width: 100%;
+        position: relative;
+        height: 100vh;
+        background: url("https://www.spacex.com/assets/images/human-spaceflight/home/HS-hero.webp")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 15px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.266);
+        z-index: 1;
+      }
+
+      .hero .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 4rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 992px) {
+        .navbar-brand img {
+          margin-right: 150px;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+      /* Swiper slide */
+      .heroSwiper {
+        width: 100%;
+      }
+      .swiper-slide {
+        position: relative;
+        overflow: hidden;
+      }
+      .heroSwiper .swiper-slide img {
+        width: 100%;
+        height: 70vh;
+        object-fit: cover;
+        display: block;
+      }
+      .caption {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: rgba(0, 0, 0, 0.5);
+        padding: 1rem;
+        color: white;
+        width: 26rem;
+        border-radius: 0.7rem;
+      }
+
+      .h3 {
+        font-size: 1.5rem;
+        font-weight: 600;
+      }
+
+      .h1 {
+        font-size: 3rem !important;
+        font-weight: 700;
+      }
+
+      audio {
+        width: 19rem;
+        margin-top: 0.5rem;
+      }
+
+      .hero-next,
+      .hero-prev {
+        color: white; /* đổi sang trắng, SpaceX style */
+        width: 40px;
+        height: 40px;
+      }
+
+      .hero-prev {
+        left: 2rem; /* dịch vào trong */
+      }
+
+      .hero-next {
+        right: 2rem; /* dịch vào trong */
+      }
+
+      .destinations {
+        background: black;
+        padding: 4rem 0;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .orbit-wrapper {
+        position: relative;
+        width: 100%;
+        max-width: 1200px;
+        margin: auto;
+        height: 600px;
+      }
+
+      .earth img {
+        position: absolute;
+        bottom: -60px; /* chỉ hiện nửa trên Trái đất */
+        left: 50%;
+        transform: translateX(-50%);
+        width: 500px; /* to lên */
+        z-index: 1;
+      }
+
+      /* Quỹ đạo */
+      .orbit {
+        position: absolute;
+        border: 1px dotted rgba(255, 255, 255, 0.4);
+        border-radius: 50%;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+
+      .orbit-1 {
+        width: 500px;
+        height: 500px;
+        bottom: -250px;
+      }
+
+      .orbit-2 {
+        color: white !important;
+        width: 700px;
+        height: 700px;
+        bottom: -350px;
+      }
+
+      .orbit-3 {
+        width: 950px;
+        height: 950px;
+        bottom: -475px;
+      }
+
+      /* Các hành tinh */
+      .destination {
+        position: absolute;
+        text-align: center;
+        color: white;
+      }
+
+      .destination img {
+        width: 150px; /* scale to hơn */
+        transition: transform 0.3s ease;
+      }
+
+      .destination img:hover {
+        transform: scale(1.2);
+      }
+
+      .destination p {
+        margin-top: 0.5rem;
+        font-weight: bold;
+      }
+
+      /* Vị trí từng hành tinh */
+      .station {
+        left: 20%;
+        bottom: 150px;
+      }
+
+      .dragon {
+        left: 45%;
+        bottom: 250px;
+      }
+
+      .moon {
+        left: 65%;
+        bottom: 350px;
+      }
+
+      .mars {
+        right: 10%;
+        bottom: 420px;
+      }
+
+      .cs {
+        color: white !important;
+        margin-top: 4.5rem;
+        font-weight: 700;
+        font-size: 3.5rem;
+      }
+
+      /* Responsive cho mobile */
+      @media (max-width: 575px) {
+        .moon {
+          bottom: 350px; /* hạ thấp so với desktop */
+        }
+
+        .mars {
+          left: 29% !important;
+          bottom: 480px; /* cho nó cao hơn để cách xa moon */
+        }
+
+        /* Nếu muốn scale nhỏ hình đi để đỡ chồng nhau */
+        .destination img {
+          width: 120px;
+        }
+      }
+
+      /* OUR MISSIONS (unique names to avoid collision) */
+      .our-missions-section {
+        background-color: #000;
+        min-height: 100vh;
+      }
+
+      .our-mission-image {
+        object-fit: cover;
+        height: 100%;
+        width: 100%;
+      }
+
+      .our-mission-text h2 {
+        font-size: 2.5rem;
+        text-transform: uppercase;
+      }
+
+      .our-mission-text p {
+        color: #ccc;
+        line-height: 1.6;
+      }
+
+      .our-mission-info {
+        max-width: 570px; /* thu gọn bảng lại */
+      }
+
+      .our-mission-info .row-item {
+        border-top: 1px solid rgba(255, 255, 255, 0.226);
+        padding-top: 20px; /* tăng khoảng cách */
+        padding-bottom: 20px;
+        margin-bottom: 10px; /* tạo thêm khoảng trống giữa các dòng */
+      }
+
+      .our-mission-info span {
+        font-size: 0.95rem;
+        color: #ddd;
+      }
+
+      /* Tabs specific to this block */
+      .our-missions-tabs .nav-link {
+        color: rgba(255, 255, 255, 0.6);
+        border: none;
+        background: transparent;
+        text-transform: uppercase;
+        font-weight: 500;
+      }
+
+      /* Tabs specific to this block */
+      .our-missions-tabs {
+        border-bottom: none !important; /* bỏ gạch dưới cả cụm tabs */
+      }
+
+      .our-missions-tabs .nav-link {
+        font-size: 0.96rem;
+        color: rgba(255, 255, 255, 0.6) !important;
+        border: none !important;
+        background: transparent !important; /* bỏ nền trắng */
+        text-transform: uppercase;
+        font-weight: 700;
+      }
+
+      .our-missions-tabs .nav-link.active {
+        color: #fff !important;
+        border: none !important;
+        border-bottom: 2px solid #fff !important; /* chỉ gạch chân */
+        background: transparent !important; /* không có nền */
+      }
+
+      /* Button */
+      .our-mission-btn {
+        border-radius: 0;
+        font-weight: 500;
+        padding: 12px 24px;
+        margin-top: 2.6rem;
+      }
+
+      /* Responsive */
+      @media (max-width: 991px) {
+        .our-mission-text h2 {
+          font-size: 2rem;
+        }
+        .our-mission-info .row-item {
+          padding-top: 14px;
+          padding-bottom: 14px;
+        }
+        .our-mission-image {
+          height: 55vh;
+          object-fit: cover;
+        }
+      }
+
+      @media (max-width: 575px) {
+        .our-mission-image {
+          height: 40vh;
+        }
+      }
+
+      .hero-section {
+        margin-top: 6rem !important;
+        margin-bottom: 4rem !important;
+        position: relative;
+        width: 100%;
+        height: auto;
+        background-color: black;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        text-align: left;
+        overflow: hidden;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 60vh;
+        background-image: url("https://www.spacex.com/assets/images/human-spaceflight/home/crew7_launch.png");
+        background-size: cover;
+        background-position: center 30%;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        padding: 2rem;
+        text-align: left;
+      }
+
+      .hero-content h1 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-top: 1rem;
+      }
+
+      .hero-content p {
+        font-size: 0.9rem;
+        line-height: 1.6;
+        max-width: 90%; /* Thu hẹp lại đoạn văn bản */
+      }
+
+      .btn-outline-light {
+        border-color: #fff;
+        color: #fff;
+        padding: 0.75rem 2rem;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+      }
+
+      .btn-mobile-solid {
+        background-color: #fff;
+        color: #000;
+        border-color: #fff;
+      }
+      .btn-mobile-solid:hover {
+        background-color: #000;
+        color: #fff;
+        border-color: #000;
+      }
+
+      /* --- MEDIA QUERIES cho màn hình lớn (desktop) --- */
+      @media (min-width: 768px) {
+        .hero-section {
+          height: 90vh;
+          flex-direction: row;
+          align-items: center;
+          justify-content: flex-start;
+          text-align: left;
+        }
+
+        .hero-image {
+          position: absolute;
+          top: 0;
+          right: 0;
+          width: 60%;
+          height: 100%;
+          background-position: center;
+        }
+
+        .hero-image::after {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(
+            to left,
+            rgba(0, 0, 0, 0.7),
+            rgba(0, 0, 0, 0)
+          );
+        }
+
+        .hero-content {
+          padding: 2rem;
+          text-align: left;
+        }
+
+        .hero-content h1 {
+          font-size: 3rem;
+        }
+
+        .hero-content p {
+          font-size: 1rem;
+          max-width: 500px; /* Đảm bảo đoạn văn bản có kích thước hợp lý trên desktop */
+        }
+
+        .btn-mobile-solid {
+          background-color: transparent;
+          color: #fff;
+          border-color: #fff;
+        }
+        .btn-mobile-solid:hover {
+          background-color: #fff;
+          color: #000;
+          border-color: #fff;
+        }
+      }
+
+      .apply-horizon {
+        background: #000; /* nền đen */
+        text-align: center;
+        padding: 0;
+        margin-bottom: 3rem;
+      }
+
+      .apply-horizon img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      .apply-horizon h2 {
+        color: #fff;
+        font-size: 2.8rem;
+        font-weight: bold;
+        text-transform: uppercase;
+        margin: 20px 0;
+        text-shadow: 0px 3px 8px rgba(0, 0, 0, 0.7);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .apply-horizon h2 {
+          font-size: 1.3rem;
+          padding: 0 10px;
+        }
+      }
+
+      .spacex-timeline {
+        background: #000;
+        padding: 3rem 0;
+      }
+
+      .timelineSwiper {
+        width: 90%;
+        margin: auto;
+      }
+
+      .timelineSwiper .swiper-slide {
+        position: relative;
+      }
+
+      .timelineSwiper img {
+        width: 38rem;
+        height: 45vh;
+        object-fit: cover;
+        display: block;
+      }
+
+      .timeline-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45); /* overlay tối */
+      }
+
+      .timeline-caption {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        color: #fff;
+        max-width: 70%;
+        z-index: 2;
+      }
+
+      .timeline-caption h3 {
+        font-size: 1.5rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .timeline-caption p {
+        font-size: 1rem;
+        line-height: 1.4;
+      }
+
+      /* navigation và pagination riêng */
+      .timeline-prev,
+      .timeline-next {
+        color: #fff;
+      }
+
+      .timeline-pagination {
+        bottom: 10px !important;
+      }
+
+      .timelineSwiper {
+        width: 100%;
+        padding-bottom: 50px; /* để có chỗ cho pagination */
+      }
+
+      .timelineSwiper .swiper-wrapper {
+        display: flex;
+        gap: 1.2rem;
+        /* quan trọng, đảm bảo các slide xếp ngang */
+      }
+
+      .timelineSwiper .swiper-slide {
+        flex-shrink: 0;
+        width: auto;
+        height: auto;
+        position: relative;
+      }
+
+      .spacex-footer {
+        background-color: #000;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem 1rem;
+        position: relative;
+      }
+
+      .footer-logo {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 2rem;
+        width: 50px;
+        height: 50px;
+        background: #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo span {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .footer-divider {
+        width: 1px;
+        height: 60px;
+        background-color: #666;
+        margin: 0 auto 1rem auto;
+      }
+
+      .footer-info {
+        font-size: 0.9rem;
+        color: #ccc;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-info a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        color: #aaa;
+        text-align: right;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navv">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX"
+            height="22"
+            class="imgg"
+          />
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse nav-element" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-uppercase fw-bold"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                VEHICLES
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li>
+                  <a class="dropdown-item text-white" href="DRAGON.html"
+                    >DRAGON</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="FALCON.html"
+                    >FALCON HEAVY</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="STARSHIP.html"
+                    >STARSHIP</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SPACEFLIGHT.html"
+                >HUMAN SPACEFLIGHT</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="STARSHIELD.html"
+                >STARSHIELD</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="company.html"
+                >COMPANY</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-uppercase fw-bold"
+                href="SHOP.html"
+                target="_blank"
+                >SHOP</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+
+    <section class="hero">
+      <div class="content">
+        <h1 class="h1">HUMAN SPACEFLIGHT</h1>
+        <p class="p1">MAKING LIFE MULTIPLANETARY</p>
+      </div>
+    </section>
+
+    <!-- Swiper -->
+    <div class="swiper mySwiper heroSwiper">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/on-orbit.jpg"
+            alt="On Orbit"
+          />
+          <div class="caption">
+            <h3 class="h3">ON-ORBIT</h3>
+            <p>View Earth from 300km up</p>
+            <audio controls>
+              <source src="your-audio.mp3" type="audio/mpeg" />
+            </audio>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/launch-crop.jpg"
+            alt="Launch"
+          />
+          <div class="caption">
+            <h3 class="h3">LAUNCH</h3>
+            <p>Listen as the crew prepares for liftoff</p>
+            <audio controls>
+              <source src="your-audio.mp3" type="audio/mpeg" />
+            </audio>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/Splashdown_Photo_01.jpg"
+            alt="Splashdown"
+          />
+          <div class="caption">
+            <h3 class="h3">SPLASHDOWN</h3>
+            <p>Return safely to Earth</p>
+            <audio controls>
+              <source src="your-audio.mp3" type="audio/mpeg" />
+            </audio>
+          </div>
+        </div>
+
+        <div class="swiper-slide">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/Training_01.jpg"
+            alt="Training"
+          />
+          <div class="caption">
+            <h3 class="h3">TRAINING</h3>
+            <p>Prepare for every mission</p>
+            <audio controls>
+              <source src="your-audio.mp3" type="audio/mpeg" />
+            </audio>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="swiper-button-next hero-next"></div>
+      <div class="swiper-button-prev hero-prev"></div>
+      <div class="swiper-pagination hero-pagination"></div>
+    </div>
+
+    <section class="destinations">
+      <h2 class="cs mb-5">DESTINATIONS</h2>
+      <div class="orbit-wrapper">
+        <!-- Trái đất -->
+        <div class="earth">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/Earth.svg"
+            alt="Earth"
+          />
+        </div>
+
+        <!-- Quỹ đạo -->
+        <div class="orbit orbit-1"></div>
+        <div class="orbit orbit-2"></div>
+        <div class="orbit orbit-3"></div>
+
+        <!-- Trạm vũ trụ -->
+        <a class="destination station" href="#" style="text-decoration: none">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/destination-iss-hover.svg"
+            alt="Space Station"
+          />
+          <p>TRẠM VŨ TRỤ</p>
+        </a>
+
+        <!-- Quỹ đạo Trái đất -->
+        <a
+          class="destination dragon"
+          href="spaceflight-EARTH.html"
+          style="text-decoration: none"
+        >
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/destination-dragon-hover.svg"
+            alt="Earth Orbit"
+          />
+          <p>QUỸ ĐẠO TRÁI ĐẤT</p>
+        </a>
+
+        <!-- Mặt trăng -->
+        <a class="destination moon" href="#" style="text-decoration: none">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/destination-moon-hover.svg"
+            alt="Moon"
+          />
+          <p>MẶT TRĂNG</p>
+        </a>
+
+        <!-- Sao Hỏa -->
+        <a
+          class="destination mars"
+          style="text-decoration: none"
+          href="spaceflight-MARS.html"
+        >
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/destination-mars-hover.svg"
+            alt="Mars"
+          />
+          <p>SAO HỎA</p>
+        </a>
+      </div>
+    </section>
+
+    <!-- === OUR MISSIONS (mã mới, riêng biệt, không trùng class) === -->
+    <section class="our-missions-section">
+      <div class="row g-0 align-items-stretch">
+        <!-- Ảnh bên trái -->
+        <div class="col-lg-7">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/home/Our_Mission_01.jpg"
+            alt="Our Missions"
+            class="img-fluid w-100 h-100 our-mission-image"
+          />
+        </div>
+
+        <!-- Nội dung bên phải -->
+        <div
+          class="col-lg-5 d-flex flex-column justify-content-center p-5 our-mission-text"
+        >
+          <h2 class="fw-bold mb-4">OUR MISSIONS</h2>
+          <p class="mb-4">
+            All Dragon and Starship missions have the ability to conduct
+            scientific research to improve life back on Earth as well as raise
+            awareness to a global audience.
+          </p>
+
+          <!-- Tabs (unique class) -->
+          <ul class="nav nav-tabs mb-4 our-missions-tabs">
+            <li class="nav-item">
+              <a class="nav-link active" href="#">EARTH ORBIT</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">SPACE STATION</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">MOON</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">MARS</a></li>
+          </ul>
+
+          <!-- Bảng thông số (unique classes inside) -->
+          <div class="our-mission-info">
+            <div class="row-item d-flex justify-content-between py-3">
+              <span>ORBIT FREQUENCY</span>
+              <span>Every 90 minutes</span>
+            </div>
+            <div class="row-item d-flex justify-content-between py-3">
+              <span>MISSION DURATION</span>
+              <span>3 – 6 days</span>
+            </div>
+            <div class="row-item d-flex justify-content-between py-3">
+              <span>ALTITUDE</span>
+              <span>300 – 500 km</span>
+            </div>
+            <div class="row-item d-flex justify-content-between py-3">
+              <span>SEATING</span>
+              <span>2 – 4 passengers</span>
+            </div>
+            <div class="row-item d-flex justify-content-between py-3">
+              <span>CUPOLA</span>
+              <span>46″ diameter / 360° views</span>
+            </div>
+            <div class="row-item d-flex justify-content-between py-3">
+              <span>CARGO / SCIENCE</span>
+              <span>Up to 192 kg cargo<br />Power / Data / Comm available</span>
+            </div>
+          </div>
+
+          <p class="mt-4">
+            Book your flight to start exploring Earth orbit. Seats and on-orbit
+            research opportunities available starting late 2024. Inquire below.
+          </p>
+
+          <a href="#" class="btn btn-outline-light our-mission-btn"
+            >JOIN A MISSION</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <div class="hero-section">
+      <div class="hero-image"></div>
+      <div class="container hero-content">
+        <div class="row">
+          <div class="col-12">
+            <h1 class="mb-3">
+              DEVELOP YOUR <br />
+              RESEARCH
+            </h1>
+            <p class="mb-4">
+              SpaceX is looking for exceptional science and research ideas that
+              will enable life in space and on other planets. Research proposals
+              submitted to SpaceX will be reviewed and evaluated based on
+              mission objectives, scientific and technical merit, and
+              feasibility.
+            </p>
+            <a href="#" class="btn btn-outline-light btn-mobile-solid"
+              >LEARN MORE</a
+            >
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="apply-horizon">
+      <img
+        src="https://www.spacex.com/assets/images/human-spaceflight/home/horizon.webp"
+        alt="Horizon"
+      />
+      <h2>THE ROAD TO MAKING HUMANITY<br />MULTIPLANETARY</h2>
+    </div>
+
+    <div class="spacex-timeline">
+      <div class="swiper timelineSwiper">
+        <div class="swiper-wrapper">
+          <!-- Slide 1 -->
+          <div class="swiper-slide">
+            <img
+              src="https://www.spacex.com/assets/images/human-spaceflight/home/HS_TIMELINE_2008_Falcon-1-Flight-5-06.webp"
+              alt="2008"
+            />
+            <div class="timeline-overlay"></div>
+            <div class="timeline-caption">
+              <h3>2008</h3>
+              <p>
+                Falcon 1 trở thành tên lửa nhiên liệu lỏng đầu tiên được triển
+                khai tư nhân đạt đến quỹ đạo
+              </p>
+            </div>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="swiper-slide">
+            <img
+              src="https://www.spacex.com/assets/images/human-spaceflight/home/2010.jpg"
+              alt="2010"
+            />
+            <div class="timeline-overlay"></div>
+            <div class="timeline-caption">
+              <h3>2010</h3>
+              <p>Falcon 9 hoàn thành thành công chuyến bay đầu tiên</p>
+            </div>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="swiper-slide">
+            <img
+              src="https://www.spacex.com/assets/images/human-spaceflight/home/HS_TIMELINE_2012_View%20of%20Dragon%20From%20ISS%20Credit%20NASA%2052412%207.webp"
+              alt="2012"
+            />
+            <div class="timeline-overlay"></div>
+            <div class="timeline-caption">
+              <h3>2012</h3>
+              <p>
+                Dragon trở thành tàu vũ trụ đầu tiên do tư nhân phát triển đến
+                thăm trạm vũ trụ
+              </p>
+            </div>
+          </div>
+
+          <!-- Thêm các slide khác tương tự -->
+        </div>
+
+        <!-- Navigation -->
+        <div class="swiper-button-next timeline-next"></div>
+        <div class="swiper-button-prev timeline-prev"></div>
+        <div class="swiper-pagination timeline-pagination"></div>
+      </div>
+    </div>
+
+    <footer class="spacex-footer">
+      <div class="footer-logo">
+        <span>X</span>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info">
+        Để biết thêm thông tin về Starship và chương trình du hành vũ trụ có
+        người lái của chúng tôi, vui lòng liên hệ
+        <a href="mailto:sales@spacex.com">sales@spacex.com</a>
+      </p>
+
+      <ul class="footer-links">
+        <li><a href="#">SỰ NGHIỆP</a></li>
+        <li><a href="#">CẬP NHẬT</a></li>
+        <li><a href="#">CHÍNH SÁCH BẢO MẬT</a></li>
+        <li><a href="#">NHÀ CUNG CẤP</a></li>
+      </ul>
+
+      <p class="footer-copy">©2025 SPACEX</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Change navbar background when scrolling
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 50);
+      });
+
+      var swiper = new Swiper(".mySwiper", {
+        slidesPerView: 2, // hiển thị 2 slide cùng lúc
+        spaceBetween: 30, // khoảng cách giữa các slide
+        loop: true,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        navigation: {
+          nextEl: ".swiper-button-next",
+          prevEl: ".swiper-button-prev",
+        },
+        breakpoints: {
+          0: { slidesPerView: 1, spaceBetween: 15 }, // mobile
+          768: { slidesPerView: 2, spaceBetween: 30 }, // tablet trở lên
+        },
+      });
+
+      // Khởi tạo Swiper thứ hai với các class mới, độc lập
+      var timelineSwiper = new Swiper(".timelineSwiper", {
+        slidesPerView: "auto", // Để slide có kích thước tự động
+        spaceBetween: 20, // Khoảng cách giữa các slide
+        loop: true,
+        navigation: {
+          nextEl: ".timeline-next",
+          prevEl: ".timeline-prev",
+        },
+        pagination: {
+          el: ".timeline-pagination",
+          clickable: true,
+        },
+      });
+    </script>
+  </body>
+</html>

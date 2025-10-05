@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SpaceX Store</title>
+    <!-- Bootstrap CSS -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        margin: 0;
+        background: white;
+        font-family: Arial, sans-serif;
+      }
+      .navbar {
+        background: black;
+        padding-bottom: 1.3rem;
+      }
+      .navbar-nav .nav-link {
+        margin-top: 0.8rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+        color: white !important;
+        font-size: 0.9rem;
+      }
+      .navbar-nav .nav-link:hover {
+        color: #888 !important;
+      }
+      .cart {
+        font-weight: bold;
+      }
+      .navbar-brand img {
+        height: 25px;
+      }
+      /* Banner */
+      .banner img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+      /* Section Title */
+      .section-title {
+        text-align: center;
+        font-weight: bold;
+        letter-spacing: 2px;
+        margin: 40px 0 20px;
+      }
+      /* Product Cards */
+      .product-card {
+        text-align: center;
+        padding: 20px;
+        transition: all 0.3s ease;
+      }
+      .product-card img {
+        width: 100%;
+        height: auto;
+        margin-bottom: 15px;
+      }
+      .product-title {
+        font-weight: bold;
+        letter-spacing: 1px;
+        font-size: 14px;
+      }
+      .product-price {
+        font-size: 14px;
+        margin-top: 5px;
+      }
+
+      .product-card:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 20px rgba(59, 59, 59, 0.15);
+      }
+
+      .container {
+        margin-bottom: 6rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX Logo"
+          />
+        </a>
+
+        <!-- Hamburger button -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarContent"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <!-- Left menu -->
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#">SHIRT</a></li>
+            <li class="nav-item">
+              <a class="nav-link" href="#">ACCESSORIES</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="#">VIEW ALL</a></li>
+          </ul>
+
+          <!-- Right menu -->
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link" href="#">ACCOUNT</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">SEARCH</a></li>
+            <li class="nav-item">
+              <a class="nav-link cart" href="#">CART (0)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Banner -->
+    <div class="banner">
+      <img
+        src="https://shop.spacex.com/cdn/shop/files/Banner_Starship_Flight_8_1800x.jpg?v=1741653250"
+        alt="Banner"
+      />
+    </div>
+
+    <!-- Trending Section -->
+    <h2 class="section-title">TRENDING</h2>
+
+    <!-- Product Grid -->
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 product-card">
+          <img
+            src="https://shop.spacex.com/cdn/shop/products/Unknown-1_901x901.png?v=1681580111"
+            alt="Starship Chrome Model"
+          />
+          <div class="product-title">STARSHIP CHROME MODEL</div>
+          <div class="product-price">$300.00</div>
+        </div>
+        <div class="col-md-4 product-card">
+          <img
+            src="https://shop.spacex.com/cdn/shop/products/Unknown-2copy_900x.png?v=1681580111"
+            alt="Hotstage Booster Upgrade Kit"
+          />
+          <div class="product-title">HOTSTAGE | BOOSTER UPGRADE KIT</div>
+          <div class="product-price">$125.00</div>
+        </div>
+        <div class="col-md-4 product-card">
+          <img
+            src="https://shop.spacex.com/cdn/shop/files/DRAGON_SCALEMODEL_FRONT_800x.png?v=1724454450"
+            alt="Unisex Starship Hoodie"
+          />
+          <div class="product-title">SPACEX DRGON SCALE MODEL</div>
+          <div class="product-price">$999999999.00</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

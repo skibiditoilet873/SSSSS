@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        background-color: #000;
+        color: #fff;
+        font-family: Arial, Helvetica, sans-serif;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* Transparent navbar */
+      .navbar {
+        background: transparent !important;
+        transition: background 0.3s ease;
+      }
+      .navbar.scrolled {
+        background: rgba(0, 0, 0, 0.8) !important;
+      }
+
+      .nav-element {
+        justify-content: center;
+      }
+
+      .navbar-nav {
+        gap: 24px;
+      }
+
+      .text-white:hover {
+        background-color: #131215bd;
+      }
+
+      .navbar .nav-link {
+        font-size: 13px;
+        font-weight: 400;
+        color: #d0d0d0 !important;
+        letter-spacing: 0.5px;
+        padding: 10px 12px;
+      }
+
+      .navbar .nav-link:hover {
+        color: #ffffff !important;
+      }
+
+      .dropdown-item {
+        font-size: 13px;
+        font-weight: 400;
+      }
+
+      .navbar-brand img {
+        height: 22px;
+        /* Loại bỏ margin cố định trên mọi thiết bị */
+        margin-top: -2px;
+      }
+
+      .imgg {
+        /* Đảm bảo không có margin cố định gây xung đột trên mobile */
+        margin-left: 35px;
+      }
+
+      .hero {
+        width: 100%;
+        position: relative;
+        height: 100vh;
+        background: url("https://www.spacex.com/assets/images/human-spaceflight/mars/mars_hero_d.jpg")
+          center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 0 15px;
+      }
+
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.173);
+      }
+
+      .hero .content {
+        position: relative;
+        z-index: 2;
+      }
+
+      .hero h1 {
+        font-weight: 700;
+        font-size: 4rem;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+
+      @media (min-width: 992px) {
+        .navbar-brand img {
+          margin-right: 150px;
+        }
+        .hero h1 {
+          font-size: 4rem;
+        }
+      }
+
+      .mars-section1 {
+        position: relative;
+        background-size: cover;
+        background-position: center;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        color: #fff;
+      }
+
+      .mars-section1::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.103); /* overlay nhẹ cho chữ dễ đọc */
+      }
+
+      .mars-content {
+        position: relative;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: 5%;
+        z-index: 2;
+        font-size: 0.9rem;
+      }
+
+      .mars-content h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin-bottom: 1rem;
+      }
+
+      .mars-content {
+        max-width: 37%; /* chỉnh độ rộng khối content */
+        padding: 8rem 0rem !important;
+      }
+
+      .mars-table .row {
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        border-color: rgba(
+          207,
+          206,
+          206,
+          0.363
+        ) !important; /* chỉnh độ mờ border */
+      }
+
+      .stats-section {
+        min-height: 400px; /* tăng chiều cao tối thiểu */
+        background: #000;
+        color: #fff;
+        padding: 100px 0; /* tăng chiều cao */
+      }
+
+      .stat-number {
+        font-size: 4.5rem; /* số to hơn một chút */
+        font-weight: 600;
+        color: #e6e6e6;
+        margin-bottom: 10px;
+      }
+
+      .stat-label {
+        font-size: 1rem;
+        text-transform: uppercase;
+        color: #aaa;
+        letter-spacing: 1px;
+      }
+
+      .stats-section .col-md-3 {
+        margin: 0 30px; /* tạo khoảng cách giữa các cột */
+      }
+
+      .hero-section {
+        position: relative;
+        width: 100%;
+        margin-bottom: 30px; /* phần màu đen nhỏ bên ngoài */
+        background-color: black;
+      }
+
+      .hero-section .hero-image {
+        position: relative;
+        width: 100%;
+        height: 100vh; /* full màn hình */
+        background-size: cover;
+        background-position: center;
+      }
+
+      .hero-section .hero-content {
+        position: absolute;
+        top: 30%;
+        left: 10%;
+
+        color: #fff;
+        max-width: 460px !important;
+      }
+
+      .hero-section .btn {
+        border: 1px solid #fff;
+        padding: 10px 20px;
+        color: #fff;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+
+      .hero-section .btn:hover {
+        background-color: #fff;
+        color: #000;
+      }
+
+      @media (max-width: 768px) {
+        .hero {
+          height: auto; /* cho co giãn theo nội dung */
+          padding: 120px 15px 60px; /* chừa chỗ cho navbar + nội dung */
+          text-align: center;
+        }
+
+        .hero h1 {
+          font-size: 2.2rem; /* nhỏ hơn */
+        }
+
+        .mars-section2 {
+          height: auto; /* bỏ cố định 100vh */
+          padding: 60px 20px;
+          text-align: center;
+        }
+
+        .mars-content {
+          max-width: 100% !important; /* full chiều ngang */
+          margin: 0 auto;
+          padding: 2rem 1rem !important;
+        }
+
+        .hero-section .hero-image {
+          height: auto; /* để tự co ảnh */
+          min-height: 60vh; /* giữ tỷ lệ tối thiểu */
+        }
+
+        .hero-section .hero-content {
+          position: relative; /* bỏ absolute để tránh tràn */
+          top: auto;
+          left: auto;
+          transform: none;
+          text-align: center;
+          padding: 40px 15px;
+          max-width: 100%;
+        }
+      }
+
+      .mars-bg {
+        background: url("https://www.spacex.com/assets/images/human-spaceflight/mars/mars_carousel1_card1_d.jpg")
+          no-repeat center center;
+        background-size: cover;
+        width: 100%;
+        height: 100vh; /* full màn hình */
+      }
+
+      .mars-landing {
+        position: relative;
+        width: 100%;
+        height: 100vh; /* full màn hình */
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        color: #fff;
+      }
+
+      .mars-landing::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.067); /* overlay nhẹ cho chữ dễ đọc */
+      }
+
+      .landing-content {
+        max-width: 600px;
+        padding: 20px;
+        margin-left: 5%; /* đẩy content sang trái */
+        color: white;
+      }
+
+      .landing-content h2 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .landing-content p {
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      .landing-content .btn {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 10px 18px;
+        border: 1px solid #fff;
+        text-decoration: none;
+        color: #fff;
+        transition: background 0.3s;
+      }
+
+      .landing-content .btn:hover {
+        background: #fff;
+        color: #000;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .landing-content {
+          max-width: 90%;
+          margin: 0 auto;
+          text-align: center;
+        }
+
+        .landing-content h2 {
+          font-size: 2rem;
+        }
+      }
+
+      .mars-missions {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        color: #fff;
+      }
+
+      .mars-missions::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.101);
+        z-index: 1; /* overlay nhẹ cho chữ dễ đọc */ /* overlay nhẹ cho chữ dễ đọc */
+      }
+
+      .missions-content {
+        position: relative;
+        z-index: 2;
+        max-width: 600px;
+        padding: 20px;
+        margin-left: 5%;
+      }
+
+      .missions-content h2 {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .missions-content p {
+        color: white;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin-bottom: 10px;
+      }
+
+      .missions-content a {
+        color: #fff;
+        text-decoration: underline;
+      }
+
+      @media (max-width: 768px) {
+        .missions-content {
+          max-width: 90%;
+          margin: 0 auto;
+          text-align: center;
+        }
+
+        .missions-content h2 {
+          font-size: 2rem;
+        }
+      }
+
+      .mars-section3 {
+        position: relative;
+        width: 100%;
+        height: 100vh;
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        color: #fff;
+      }
+
+      .mars-section3::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.284);
+        z-index: 1; /* overlay nhẹ cho chữ dễ đọc */
+      }
+
+      .mars-section-content {
+        color: white;
+        max-width: 600px;
+        padding: 20px;
+        margin-left: 5%;
+        position: relative;
+        z-index: 2; /* nổi lên trên overlay */
+      }
+
+      .mars-section-content h2 {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .mars-section-content p {
+        color: white;
+        font-size: 1rem;
+        line-height: 1.6;
+      }
+
+      @media (max-width: 768px) {
+        .mars-section-content {
+          max-width: 90%;
+          margin: 0 auto;
+          text-align: center;
+        }
+
+        .mars-section-content h2 {
+          font-size: 2rem;
+        }
+      }
+
+      .carousel-caption.custom-caption {
+        top: 15%;
+        left: 5%;
+        right: auto;
+        bottom: auto;
+        text-align: left;
+        max-width: 600px;
+      }
+
+      .carousel-caption.custom-caption h2 {
+        font-size: 2.5rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .carousel-caption.custom-caption p {
+        font-size: 1.1rem;
+        line-height: 1.6;
+        color: #ddd;
+      }
+
+      @media (max-width: 768px) {
+        .carousel-caption.custom-caption {
+          top: 10%;
+          left: 5%;
+          max-width: 90%;
+        }
+        .carousel-caption.custom-caption h2 {
+          font-size: 1.6rem;
+        }
+        .carousel-caption.custom-caption p {
+          font-size: 0.9rem;
+        }
+      }
+
+      .spacex-footer {
+        background-color: #000;
+        color: #aaa;
+        text-align: center;
+        padding: 2rem 1rem;
+        position: relative;
+      }
+
+      .footer-logo {
+        position: absolute;
+        bottom: 1.5rem;
+        left: 2rem;
+        width: 50px;
+        height: 50px;
+        background: #222;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .footer-logo span {
+        color: #fff;
+        font-weight: bold;
+        font-size: 1.2rem;
+      }
+
+      .footer-divider {
+        width: 1px;
+        height: 60px;
+        background-color: #666;
+        margin: 0 auto 1rem auto;
+      }
+
+      .footer-info {
+        font-size: 0.9rem;
+        color: #ccc;
+        margin-bottom: 1.5rem;
+      }
+
+      .footer-info a {
+        color: #fff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      .footer-links {
+        list-style: none;
+        padding: 0;
+        margin: 1rem 0;
+        display: flex;
+        justify-content: center;
+        gap: 2rem;
+      }
+
+      .footer-links a {
+        color: #aaa;
+        text-decoration: none;
+        transition: color 0.3s;
+        font-size: 0.85rem;
+      }
+
+      .footer-links a:hover {
+        color: #fff;
+      }
+
+      .footer-copy {
+        font-size: 0.8rem;
+        color: #aaa;
+        text-align: right;
+        margin-top: 1rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top navv">
+      <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="SPACEX.html">
+          <img
+            src="https://upload.wikimedia.org/wikipedia/commons/d/de/SpaceX-Logo.svg"
+            alt="SpaceX"
+            height="22"
+            class="imgg"
+          />
+        </a>
+
+        <!-- Toggle button for mobile -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- Menu -->
+        <div class="collapse navbar-collapse nav-element" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item dropdown">
+              <a
+                class="nav-link dropdown-toggle text-uppercase fw-bold"
+                href="#"
+                role="button"
+                data-bs-toggle="dropdown"
+              >
+                VEHICLES
+              </a>
+              <ul class="dropdown-menu bg-dark">
+                <li>
+                  <a class="dropdown-item text-white" href="DRAGON.html"
+                    >DRAGON</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="FALCON.html"
+                    >FALCON HEAVY</a
+                  >
+                </li>
+                <li>
+                  <a class="dropdown-item text-white" href="STARSHIP.html"
+                    >STARSHIP</a
+                  >
+                </li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="SPACEFLIGHT.html"
+                >HUMAN SPACEFLIGHT</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="STARSHIELD.html"
+                >STARSHIELD</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link text-uppercase fw-bold" href="company.html"
+                >COMPANY</a
+              >
+            </li>
+            <li class="nav-item">
+              <a
+                class="nav-link text-uppercase fw-bold"
+                href="SHOP.html"
+                target="_blank"
+                >SHOP</a
+              >
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="content">
+        <h1 class="h1">MARS & BEYOND</h1>
+        <p class="p1">THE ROAD TO MAKING HUMANITY MULTIPLANTARY</p>
+      </div>
+    </section>
+
+    <section
+      class="mars-section1"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/human-spaceflight/mars/mars_carousel2_card1_d.jpg');
+      "
+    >
+      <div class="mars-content">
+        <h2>A CITY ON MARS</h2>
+        <p>
+          Establishing a self-sufficient city on Mars will require upwards of
+          one million people and millions of tonnes of cargo to be delivered to
+          the Red Planet. By launching more than 10 times per day to maximize
+          transfer windows that open up every approximately 26 months, several
+          thousand Starships will ultimately transfer crew and equipment to
+          build a lasting presence on another world.
+        </p>
+      </div>
+    </section>
+
+    <div
+      class="mars-section2"
+      style="
+        position: relative;
+        background: url('https://www.spacex.com/assets/images/human-spaceflight/mars/mars_whymars_d.jpg')
+          no-repeat center center/cover;
+        min-height: 100vh;
+      "
+    >
+      <div class="container h-100 d-flex align-items-center">
+        <div class="mars-content ms-auto">
+          <h2 class="fw-bold mb-4">TẠI SAO LẠI LÀ SAO HỎA?</h2>
+          <p class="mb-5">
+            Với khoảng cách trung bình 140 triệu dặm, Sao Hỏa là một trong những
+            hành tinh gần nhất có thể sinh sống được với Trái Đất. Sao Hỏa cách
+            Mặt Trời khoảng một nửa khoảng cách từ Trái Đất đến hành tinh này,
+            vì vậy nó vẫn có ánh sáng mặt trời khá tốt. Nó hơi lạnh, nhưng chúng
+            ta có thể làm ấm nó...
+          </p>
+
+          <div class="mars-table">
+            <div class="row py-3">
+              <div class="col">ĐƯỜNG KÍNH</div>
+              <div class="col text-end">6.791 km / 4.220 dặm</div>
+            </div>
+            <div class="row py-3 border-top">
+              <div class="col">ĐỘ DÀI NGÀY</div>
+              <div class="col text-end">24 giờ 37 phút</div>
+            </div>
+            <div class="row py-3 border-top">
+              <div class="col">LỰC HẤP DẪN</div>
+              <div class="col text-end">38% Trái Đất</div>
+            </div>
+            <div class="row py-3 border-top">
+              <div class="col">KHOẢNG CÁCH TỪ TRÁI ĐẤT</div>
+              <div class="col text-end">225 triệu km / 140 triệu dặm</div>
+            </div>
+            <div class="row py-3 border-top border-bottom">
+              <div class="col">TUỔI</div>
+              <div class="col text-end">4,5 tỷ năm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container text-center stats-section py-5">
+      <div class="row justify-content-center">
+        <div class="col-md-3 col-12 mb-4 mb-md-0">
+          <h2 class="stat-number">6</h2>
+          <p class="stat-label">MONTHS TO GET TO MARS</p>
+        </div>
+        <div class="col-md-3 col-12 mb-4 mb-md-0">
+          <h2 class="stat-number">2</h2>
+          <p class="stat-label">MOONS</p>
+        </div>
+        <div class="col-md-3 col-12">
+          <h2 class="stat-number">14</h2>
+          <p class="stat-label">ORBITING SATELLITES</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mars Starship Section -->
+    <div class="hero-section mars-starship">
+      <div
+        class="hero-image"
+        style="
+          background-image: url('https://www.spacex.com/assets/images/human-spaceflight/mars/mars_starship_d.jpg');
+        "
+      ></div>
+      <div class="container hero-content">
+        <div class="col-md-12 mb-4 mb-lg-0">
+          <h2 class="fw-bold mb-4">MARS STARSHIP</h2>
+          <p>
+            SpaceX’s Starship is designed to enable humans to travel to Mars and
+            beyond. With its fully reusable design and massive payload capacity,
+            it represents the next step toward making life multiplanetary.
+          </p>
+          <a href="#" class="btn btn-outline-light mt-3"
+            >LEARN MORE ABOUT MARS</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <div class="mars-bg"></div>
+
+    <section
+      class="mars-landing"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/human-spaceflight/mars/mars_feature2_d.jpg');
+      "
+    >
+      <div class="landing-content">
+        <h2>LANDING ON MARS</h2>
+        <p>
+          Starship will enter Mars' atmosphere at 7.5 kilometers per second and
+          decelerate aerodynamically. The vehicle's heatshield is designed to
+          withstand multiple entries, but given that the vehicle coming into
+          Mars' atmosphere experiences higher levels of atomic oxygen, we expect
+          to see harsher conditions during entry. The engineering video below
+          shows actual Starship heatshield materials being tested in a simulated
+          Mars atmosphere.
+        </p>
+        <a href="#" class="btn">WATCH VIDEO</a>
+      </div>
+    </section>
+
+    <section
+      class="mars-missions"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/vehicles/starship/starship_carousel2_card4_d.jpg');
+      "
+    >
+      <div class="missions-content">
+        <h2>MARS MISSIONS</h2>
+        <p>
+          Starship cargo flights to the Martian surface for research,
+          development, and exploratory missions start in 2030, at a rate of $100
+          million per metric ton.
+        </p>
+        <p>
+          For additional information on payload masses, pricing details, and
+          timeframes, please contact
+          <a href="mailto:sales@spacex.com">sales@spacex.com</a>
+        </p>
+      </div>
+    </section>
+
+    <section
+      class="mars-section3"
+      style="
+        background-image: url('https://www.spacex.com/assets/images/human-spaceflight/mars/mars_carousel1_card2_d.jpg');
+      "
+    >
+      <div class="mars-section-content">
+        <h2>FIRST HUMANS ON MARS</h2>
+        <p>
+          The first human explorers to visit Mars will lay the groundwork for
+          permanent presence on the surface. Their mission objectives will
+          include surveying local resources, preparing landing surfaces, setting
+          up power generation, and building habitats.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mars Carousel Section -->
+    <div id="marsCarousel" class="carousel slide" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <!-- Slide 1 -->
+        <div class="carousel-item active">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/mars/mars_carousel2_card2_d.jpg"
+            class="d-block w-100"
+            alt="Mars City"
+          />
+          <div class="carousel-caption text-start custom-caption">
+            <h2 class="fw-bold">BUILDING A CITY</h2>
+            <p>
+              Key technologies are required to establish a permanent home on
+              Mars and provide opportunities for those on Earth to take part in
+              making life multiplanetary. New industries will be needed for
+              fields including power generation, resource mining, propellant
+              production, construction, communication, and transportation.
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="carousel-item">
+          <img
+            src="https://www.spacex.com/assets/images/human-spaceflight/mars/mars_carousel2_card4_d.jpg"
+            class="d-block w-100"
+            alt="Mars Spaceport"
+          />
+          <div class="carousel-caption text-start custom-caption">
+            <h2 class="fw-bold">SPACEPORT ON MARS</h2>
+            <p>
+              Starship will transport cargo and crew, enabling the creation of
+              infrastructure such as spaceports, habitats, and resource
+              facilities, supporting a sustainable multiplanetary future.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls -->
+      <button
+        class="carousel-control-prev"
+        type="button"
+        data-bs-target="#marsCarousel"
+        data-bs-slide="prev"
+      >
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button
+        class="carousel-control-next"
+        type="button"
+        data-bs-target="#marsCarousel"
+        data-bs-slide="next"
+      >
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+
+    <footer class="spacex-footer">
+      <div class="footer-logo">
+        <span>X</span>
+      </div>
+
+      <div class="footer-divider"></div>
+
+      <p class="footer-info">
+        Để biết thêm thông tin về Starship và chương trình du hành vũ trụ có
+        người lái của chúng tôi, vui lòng liên hệ
+        <a href="mailto:sales@spacex.com">sales@spacex.com</a>
+      </p>
+
+      <ul class="footer-links">
+        <li><a href="#">SỰ NGHIỆP</a></li>
+        <li><a href="#">CẬP NHẬT</a></li>
+        <li><a href="#">CHÍNH SÁCH BẢO MẬT</a></li>
+        <li><a href="#">NHÀ CUNG CẤP</a></li>
+      </ul>
+
+      <p class="footer-copy">©2025 SPACEX</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // Change navbar background when scrolling
+      window.addEventListener("scroll", function () {
+        const nav = document.querySelector(".navbar");
+        nav.classList.toggle("scrolled", window.scrollY > 50);
+      });
+    </script>
+  </body>
+</html>
